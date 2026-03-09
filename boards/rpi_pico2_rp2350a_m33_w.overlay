@@ -8,9 +8,6 @@
     chosen {
         zephyr,console = &cdc_acm_uart0;
     };
-	aliases {
-
-	};
 
 };
 
@@ -25,19 +22,17 @@
 
 };
 
-&spi0 {
-        status = "okay";
-        cs-gpios = <&gpio0 17 GPIO_ACTIVE_LOW>;
 
-        sdhc0: sdhc@0 {
-                compatible = "zephyr,sdhc-spi-slot";
-                reg = <0>;
+&spi1 {
+        status = "okay";
+        cs-gpios = <&gpio0_hi 43 GPIO_ACTIVE_LOW>;
+
+        &sdhc0 {
                 status = "okay";
                 mmc {
                     compatible = "zephyr,sdmmc-disk";
                     disk-name = "SD";
                     status = "okay";
                 };
-                spi-max-frequency = <24000000>;
         };
 };

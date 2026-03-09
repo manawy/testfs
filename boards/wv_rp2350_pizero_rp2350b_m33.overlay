@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+
+
+/ {
+	zephyr,user {
+	};
+    chosen {
+        zephyr,console = &cdc_acm_uart0;
+    };
+	aliases {
+        spisd = &spi1;
+        sdhc = &sdhc0;
+	};
+
+};
+
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+
+&pinctrl {
+
+};
+
+&i2c0 {
+    status = "disabled";
+
+};
+
+&spi1 {
+        status = "okay";
+};
+
+&sdhc0 {
+        status = "okay";
+        mmc {
+                compatible = "zephyr,sdmmc-disk";
+                disk-name = "SD";
+                status = "okay";
+        };
+};
